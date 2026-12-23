@@ -1,0 +1,59 @@
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthat true is true[39m[90m                                                   [39m [90m0.01s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\UpstreamParsingGapTest[39m
+  [32;1m✓[39;22m[90m [39m[90ma likes value larger than php int max is still accepted[39m[90m             [39m [90m0.13s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\UpstreamParsingTest[39m
+  [32;1m✓[39;22m[90m [39m[90mboth formats[39m[90m                                                        [39m [90m0.01s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #0[39m[90m                             [39m [90m0.01s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #1[39m
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #2[39m
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #3[39m
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #4[39m
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #5[39m
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #6[39m[90m                             [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #7[39m[90m                             [39m [90m0.01s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrejects invalid bodies with data set #8[39m[90m                             [39m [90m0.01s[39m  
+  [32;1m✓[39;22m[90m [39m[90mclassification[39m[90m                                                      [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90mretry policy[39m[90m                                                        [39m [90m0.01s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthe application returns a successful response[39m[90m                       [39m [90m3.96s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\RefreshJobTest[39m
+  [32;1m✓[39;22m[90m [39m[90msuccess completes and clears pending[39m[90m                                [39m [90m2.97s[39m  
+  [32;1m✓[39;22m[90m [39m[90m429 releases with backoff and cools the account down[39m[90m                [39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mcooldown defers jobs of that account without calling upstream[39m[90m       [39m [90m0.24s[39m  
+  [32;1m✓[39;22m[90m [39m[90mother accounts are not affected by a cooldown[39m[90m                       [39m [90m0.27s[39m  
+  [32;1m✓[39;22m[90m [39m[90mper account concurrency limit releases when slots are taken[39m[90m         [39m [90m0.67s[39m  
+  [32;1m✓[39;22m[90m [39m[90mpermanent error fails without retry and keeps data[39m[90m                  [39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mtimeouts stop after the retry limit[39m[90m                                 [39m [90m0.48s[39m  
+  [32;1m✓[39;22m[90m [39m[90mdispatcher does not queue a profile that is already pending[39m[90m         [39m [90m0.34s[39m  
+  [32;1m✓[39;22m[90m [39m[90mconcurrent creation does not duplicate profiles[39m[90m                     [39m [90m0.25s[39m  
+  [32;1m✓[39;22m[90m [39m[90mreplay after database write does not change data[39m[90m                    [39m [90m0.26s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\RefreshRegressionTest[39m
+  [32;1m✓[39;22m[90m [39m[90mnew nested format is stored[39m[90m                                         [39m [90m0.26s[39m  
+  [32;1m✓[39;22m[90m [39m[90mold top level format is still accepted[39m[90m                              [39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mexplicit zero likes is valid[39m[90m                                        [39m [90m0.18s[39m  
+  [32;1m✓[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.21s[39m  
+  [32;1m✓[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.61s[39m  
+  [32;1m✓[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.51s[39m  
+  [32;1m✓[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.47s[39m  
+  [32;1m✓[39;22m[90m [39m[90m429 without retry after keeps data[39m[90m                                  [39m [90m0.19s[39m  
+  [32;1m✓[39;22m[90m [39m[90mempty 500 keeps data[39m[90m                                                [39m [90m0.21s[39m  
+  [32;1m✓[39;22m[90m [39m[90molder revision arriving last does not overwrite[39m[90m                     [39m [90m0.33s[39m  
+  [32;1m✓[39;22m[90m [39m[90mreplaying the same response is a no op[39m[90m                              [39m [90m0.10s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\RefreshScheduleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mnext refresh depends on likes with data set "above 100k => 24h"[39m[90m     [39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mnext refresh depends on likes with data set "exactly 100k => 72h"[39m[90m   [39m [90m0.21s[39m  
+  [32;1m✓[39;22m[90m [39m[90mnext refresh depends on likes with data set "below 100k => 72h"[39m[90m     [39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mnext refresh depends on likes with data set "zero => 72h"[39m[90m           [39m [90m0.24s[39m  
+
+  [90mTests:[39m    [32;1m40 passed[39;22m[90m (122 assertions)[39m
+  [90mDuration:[39m [39m20.98s[39m
+
+EXIT=0

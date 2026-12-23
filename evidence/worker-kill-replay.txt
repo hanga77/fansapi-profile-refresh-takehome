@@ -1,0 +1,29 @@
+# Horizon worker kill -9 mid-job, verified replay without data loss
+# Setup: workload:run crashtest3 --noisy=20 --healthy=10 --burst=0 --errors=0, fixed handler, FANSAPI_FAKE_LATENCY_MS=15000
+# A Horizon worker (container-internal pid) was killed with 'kill -9' while it held profile_id=83 and 84 (RUNNING, mid upstream call).
+
+## Before the kill: job started
+[2026-12-23 00:09:32] local.INFO: profile.refresh.attempt {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":32.0,"attempt":1,"queue_wait_ms":45879} 
+
+## The worker died silently: no retry/applied/failed line follows immediately. The job reappears only after the queue's reserved-job timeout (REDIS_QUEUE_RETRY_AFTER=90s + original queue wait):
+[2026-12-23 00:09:32] local.INFO: profile.refresh.attempt {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":32.0,"attempt":1,"queue_wait_ms":45879} 
+[2026-12-23 00:11:01] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":30.0,"delay_s":1} 
+[2026-12-23 00:11:02] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":30.0,"delay_s":3} 
+[2026-12-23 00:11:08] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":30.0,"delay_s":3} 
+[2026-12-23 00:11:14] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":30.0,"delay_s":2} 
+[2026-12-23 00:11:19] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":30.0,"delay_s":2} 
+[2026-12-23 00:11:28] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":28.0,"delay_s":3} 
+[2026-12-23 00:11:32] local.INFO: profile.refresh.deferred_concurrency {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":30.0,"delay_s":1} 
+[2026-12-23 00:11:35] local.INFO: profile.refresh.attempt {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":32.0,"attempt":1,"queue_wait_ms":169392} 
+[2026-12-23 00:11:51] local.INFO: profile.refresh.applied {"account_id":9,"profile_id":83,"run_id":"182cd656-7080-4115-9d5b-b79c3ff4e18f","job_id":"57b18c20-b14a-4892-b277-f8c548746874","memory_peak_mb":32.0,"attempt":1,"queue_wait_ms":169392,"revision":6} 
+
+## Final state: workload:report, all 30 jobs claimed and verified, 0 corrupted
+Workload: crashtest3   handler=fixed
++---------+----------+------------+-------------+--------------+----------+-------------------+--------------+---------------+--------------------+
+| account | profiles | claimed ok | verified ok | likes 0/null | attempts | attempts/verified | max wait (s) | still pending | oldest pending (s) |
++---------+----------+------------+-------------+--------------+----------+-------------------+--------------+---------------+--------------------+
+| healthy | 10       | 10         | 10          | 0            | 10       | 1                 | 117.5        | 0             | 0                  |
+| noisy   | 20       | 20         | 20          | 0            | 20       | 1                 | 205          | 0             | 0                  |
++---------+----------+------------+-------------+--------------+----------+-------------------+--------------+---------------+--------------------+
+demo_creator: likes=121000 revision=11 format=nested last_success=00:09:49 last_failure=- (-)
+Outcomes: applied=30

@@ -1,0 +1,184 @@
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\RefreshRegressionTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mnew nested format is stored[39m[90m                                         [39m [90m4.58s[39m  
+  [32;1m✓[39;22m[90m [39m[90mold top level format is still accepted[39m[90m                              [39m [90m0.13s[39m  
+  [32;1m✓[39;22m[90m [39m[90mexplicit zero likes is valid[39m[90m                                        [39m [90m0.14s[39m  
+  [31;1m⨯[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.12s[39m  
+  [31;1m⨯[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.12s[39m  
+  [31;1m⨯[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.12s[39m  
+  [31;1m⨯[39;22m[90m [39m[90minvalid body keeps last valid data and is not a success with data s[39m[90m…[39m [90m0.27s[39m  
+  [31;1m⨯[39;22m[90m [39m[90m429 without retry after keeps data[39m[90m                                  [39m [90m4.21s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mempty 500 keeps data[39m[90m                                                [39m [90m0.08s[39m  
+  [31;1m⨯[39;22m[90m [39m[90molder revision arriving last does not overwrite[39m[90m                     [39m [90m0.13s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mreplaying the same response is a no op[39m[90m                              [39m [90m0.23s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m new nested format is stored    
+[39;1m  likes inside profile{} must be read
+Failed asserting that 0 is identical to 121000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m27[39m
+     23▕ 
+     24▕         $this->refreshOnce($profile);
+     25▕ 
+     26▕         $profile->refresh();
+  ➜  27▕         $this->assertSame(121_000, $profile->likes, 'likes inside profile{} must be read');
+     28▕         $this->assertSame(11, $profile->revision);
+     29▕         $this->assertNotNull($profile->last_success_at);
+     30▕     }
+     31▕
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m27[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m invalid body keeps last val…   
+[39;1m  last valid likes must survive
+Failed asserting that 0 is identical to 120000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m139[39m
+    135▕     }
+    136▕ 
+    137▕     private function assertKeptLastValidData(Profile $profile, string $kind): void
+    138▕     {
+  ➜ 139▕         $this->assertSame(120_000, $profile->likes, 'last valid likes must survive');
+    140▕         $this->assertSame(10, $profile->revision);
+    141▕         $this->assertNull($profile->last_success_at, 'a failed or invalid response is not a successful refresh');
+    142▕         $this->assertNotNull($profile->last_attempt_at);
+    143▕         $this->assertNotNull($profile->last_failure_at);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m139[39;22m
+  [33m2   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m75[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m invalid body keeps last val…   
+[39;1m  last valid likes must survive
+Failed asserting that 0 is identical to 120000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m139[39m
+    135▕     }
+    136▕ 
+    137▕     private function assertKeptLastValidData(Profile $profile, string $kind): void
+    138▕     {
+  ➜ 139▕         $this->assertSame(120_000, $profile->likes, 'last valid likes must survive');
+    140▕         $this->assertSame(10, $profile->revision);
+    141▕         $this->assertNull($profile->last_success_at, 'a failed or invalid response is not a successful refresh');
+    142▕         $this->assertNotNull($profile->last_attempt_at);
+    143▕         $this->assertNotNull($profile->last_failure_at);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m139[39;22m
+  [33m2   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m75[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m invalid body keeps last val…   
+[39;1m  last valid likes must survive
+Failed asserting that 0 is identical to 120000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m139[39m
+    135▕     }
+    136▕ 
+    137▕     private function assertKeptLastValidData(Profile $profile, string $kind): void
+    138▕     {
+  ➜ 139▕         $this->assertSame(120_000, $profile->likes, 'last valid likes must survive');
+    140▕         $this->assertSame(10, $profile->revision);
+    141▕         $this->assertNull($profile->last_success_at, 'a failed or invalid response is not a successful refresh');
+    142▕         $this->assertNotNull($profile->last_attempt_at);
+    143▕         $this->assertNotNull($profile->last_failure_at);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m139[39;22m
+  [33m2   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m75[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m invalid body keeps last val…   
+[39;1m  last valid likes must survive
+Failed asserting that 0 is identical to 120000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m139[39m
+    135▕     }
+    136▕ 
+    137▕     private function assertKeptLastValidData(Profile $profile, string $kind): void
+    138▕     {
+  ➜ 139▕         $this->assertSame(120_000, $profile->likes, 'last valid likes must survive');
+    140▕         $this->assertSame(10, $profile->revision);
+    141▕         $this->assertNull($profile->last_success_at, 'a failed or invalid response is not a successful refresh');
+    142▕         $this->assertNotNull($profile->last_attempt_at);
+    143▕         $this->assertNotNull($profile->last_failure_at);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m139[39;22m
+  [33m2   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m75[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m 429 without retry after kee…   
+[39;1m  last valid likes must survive
+Failed asserting that 0 is identical to 120000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m139[39m
+    135▕     }
+    136▕ 
+    137▕     private function assertKeptLastValidData(Profile $profile, string $kind): void
+    138▕     {
+  ➜ 139▕         $this->assertSame(120_000, $profile->likes, 'last valid likes must survive');
+    140▕         $this->assertSame(10, $profile->revision);
+    141▕         $this->assertNull($profile->last_success_at, 'a failed or invalid response is not a successful refresh');
+    142▕         $this->assertNotNull($profile->last_attempt_at);
+    143▕         $this->assertNotNull($profile->last_failure_at);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m139[39;22m
+  [33m2   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m87[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m empty 500 keeps data           
+[39;1m  last valid likes must survive
+Failed asserting that 0 is identical to 120000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m139[39m
+    135▕     }
+    136▕ 
+    137▕     private function assertKeptLastValidData(Profile $profile, string $kind): void
+    138▕     {
+  ➜ 139▕         $this->assertSame(120_000, $profile->likes, 'last valid likes must survive');
+    140▕         $this->assertSame(10, $profile->revision);
+    141▕         $this->assertNull($profile->last_success_at, 'a failed or invalid response is not a successful refresh');
+    142▕         $this->assertNotNull($profile->last_attempt_at);
+    143▕         $this->assertNotNull($profile->last_failure_at);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m139[39;22m
+  [33m2   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m97[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m older revision arriving las…   
+[39;1m  Failed asserting that 11 is identical to 12.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m112[39m
+    108▕         $this->refreshOnce($profile);
+    109▕         $this->refreshOnce($profile);
+    110▕ 
+    111▕         $profile->refresh();
+  ➜ 112▕         $this->assertSame(12, $profile->revision);
+    113▕         $this->assertSame(122_000, $profile->likes);
+    114▕     }
+    115▕ 
+    116▕     public function test_replaying_the_same_response_is_a_no_op(): void
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m112[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\RefreshRegressionTest[22m [90m>[39m replaying the same response…   
+[39;1m  Failed asserting that 0 is identical to 121000.[39;22m
+
+  at [32mtests/Feature/RefreshRegressionTest.php[39m:[32m127[39m
+    123▕         $successAt = $profile->refresh()->last_success_at;
+    124▕         $second = $this->refreshOnce($profile);
+    125▕ 
+    126▕         $profile->refresh();
+  ➜ 127▕         $this->assertSame(121_000, $profile->likes);
+    128▕         $this->assertSame(11, $profile->revision);
+    129▕         $this->assertSame(1, Profile::where('username', 'demo_creator')->count());
+    130▕         if (! $this->usingLegacy()) {
+    131▕             $this->assertSame('applied', $first->status);
+
+  [33m1   [39m[39;1mtests/Feature/RefreshRegressionTest.php[39;22m:[39;1m127[39;22m
+
+
+  [90mTests:[39m    [31;1m9 failed[39;22m[90m,[39m[39m [39m[32;1m2 passed[39;22m[90m (14 assertions)[39m
+  [90mDuration:[39m [39m16.13s[39m
+
+EXIT=1
